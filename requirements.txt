@@ -8,5 +8,5 @@ aiohttp_socks
 python-dateutil
 psutil
 psutil
-pillow-simd
+pillow
 python-magic
