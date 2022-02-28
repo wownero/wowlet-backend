@@ -10,3 +10,4 @@ psutil
 psutil
 pillow
 python-magic
+asyncio-multisubscriber-queue==0.3.1
