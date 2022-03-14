@@ -8,5 +8,6 @@ aiohttp_socks
 python-dateutil
 psutil
 psutil
-pillow-simd
+pillow
 python-magic
+asyncio-multisubscriber-queue==0.3.1

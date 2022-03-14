@@ -10,6 +10,7 @@ from typing import Dict, Union, Optional
 from copy import deepcopy
 import asyncio
 import re
+from wowlet_backend.trollbox import add_chat
 
 from wowlet_backend.utils import RE_ADDRESS
 
@@ -27,6 +28,21 @@ class WebsocketParse:
             return await WebsocketParse.requestPIN(data)
         elif cmd == "lookupPIN":
             return await WebsocketParse.lookupPIN(data)
+        elif cmd == "trollbox":
+            pass
+            #return await WebsocketParse.addTrollChat(data)
+
+    @staticmethod
+    async def addTrollChat(data):
+        if not data or not isinstance(data, dict):
+            return
+        for needle in ['message', 'balance']:
+            if needle not in data:
+                return
+        
+        message = data['message']
+        balance = data['balance']
+        await add_chat(message, balance)
 
     @staticmethod
     async def txFiatHistory(data=None):

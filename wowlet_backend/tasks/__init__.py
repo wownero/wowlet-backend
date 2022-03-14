@@ -39,7 +39,7 @@ class WowletTask:
         self._running = False
 
     async def start(self, *args, **kwargs):
-        from wowlet_backend.factory import app, connected_websockets
+        from wowlet_backend.factory import app, broadcast
         if not self._active:
             # invalid task
             return
@@ -94,11 +94,10 @@ class WowletTask:
                         propagate = False
 
                 if propagate:
-                    for queue in connected_websockets:
-                        await queue.put({
-                            "cmd": self._websocket_cmd,
-                            "data": result
-                        })
+                    await broadcast.put({
+                        "cmd": self._websocket_cmd,
+                        "data": result
+                    })
 
             # optional: cache the result
             if self._cache_key and result:

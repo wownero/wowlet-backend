@@ -7,6 +7,7 @@ import asyncio
 from typing import List, Set
 from datetime import datetime
 
+from asyncio_multisubscriber_queue import MultisubscriberQueue
 from quart import Quart
 from quart_session import Session
 import aioredis
@@ -18,7 +19,7 @@ now = datetime.now()
 app: Quart = None
 cache = None
 user_agents: List[str] = None
-connected_websockets: Set[asyncio.Queue] = set()
+broadcast = MultisubscriberQueue() 
 _is_primary_worker_thread = False
 
 
