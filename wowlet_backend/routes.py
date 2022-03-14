@@ -9,14 +9,14 @@ import json
 from quart import websocket, jsonify, send_from_directory
 
 import settings
-from wowlet_backend.factory import app
+from wowlet_backend.factory import app, broadcast
 from wowlet_backend.wsparse import WebsocketParse
-from wowlet_backend.utils import broadcast, feather_data
+from wowlet_backend.utils import wowlet_data
 
 
 @app.route("/")
 async def root():
-    data = await feather_data()
+    data = await wowlet_data()
     return jsonify(data)
 
 
@@ -29,7 +29,7 @@ async def suchwow(name: str):
 
 @app.websocket('/ws')
 async def ws():
-    data = await feather_data()
+    data = await wowlet_data()
 
     # blast available data on connect
     for task_key, task_value in data.items():
@@ -54,9 +54,8 @@ async def ws():
                 continue
 
     async def tx():
-        while True:
-            data = await broadcast.get()
-            payload = json.dumps(data).encode()
+        async for _data in broadcast.subscribe():
+            payload = json.dumps(_data).encode()
             await websocket.send(payload)
 
     # bidirectional async rx and tx loops

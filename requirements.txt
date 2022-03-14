@@ -1,5 +1,5 @@
 quart
-aioredis
+aioredis>=2.0.0
 aiohttp
 aiofiles
 quart_session
