@@ -83,7 +83,8 @@ async def wowlet_data():
         "suchwow",
         "forum",
         "wowlet_releases",
-        "yellwow"
+        "yellwow",
+        "wownerod_releases"
     ]
     data = {keys[i]: json.loads(val) if val else None for i, val in enumerate(await cache.mget(*keys))}
 
