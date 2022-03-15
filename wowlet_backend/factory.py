@@ -59,7 +59,7 @@ async def _setup_tasks(app: Quart):
         BlockheightTask, HistoricalPriceTask, FundingProposalsTask,
         CryptoRatesTask, FiatRatesTask, RedditTask, RPCNodeCheckTask,
         XmrigTask, SuchWowTask, WowletReleasesTask, ForumThreadsTask,
-        YellWowTask)
+        YellWowTask, WownerodTask)
 
     asyncio.create_task(BlockheightTask().start())
     asyncio.create_task(HistoricalPriceTask().start())
@@ -72,6 +72,7 @@ async def _setup_tasks(app: Quart):
     asyncio.create_task(WowletReleasesTask().start())
     asyncio.create_task(ForumThreadsTask().start())
     asyncio.create_task(YellWowTask().start())
+    asyncio.create_task(WownerodTask().start())
 
     if settings.COIN_SYMBOL in ["xmr", "wow"]:
         asyncio.create_task(FundingProposalsTask().start())
