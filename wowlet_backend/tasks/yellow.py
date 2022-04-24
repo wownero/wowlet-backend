@@ -2,6 +2,7 @@
 # Copyright (c) 2022, The Monero Project.
 # Copyright (c) 2022, dsc@xmr.pm
 
+from typing import List
 from dateutil.parser import parse
 
 import settings
@@ -21,7 +22,7 @@ class YellWowTask(WowletTask):
 
         self._http_endpoint = "https://yellow.wownero.com/api/user/"
 
-    async def task(self) -> list[dict]:
+    async def task(self) -> List[dict]:
         blob = await httpget(self._http_endpoint)
         if not isinstance(blob, list) or not blob:
             raise Exception(f"Invalid JSON response for {self._http_endpoint}")
