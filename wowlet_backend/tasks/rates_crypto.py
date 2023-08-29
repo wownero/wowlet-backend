@@ -12,7 +12,7 @@ from wowlet_backend.factory import cache
 
 
 class CryptoRatesTask(WowletTask):
-    def __init__(self, interval: int = 180):
+    def __init__(self, interval: int = 360):
         super(CryptoRatesTask, self).__init__(interval)
 
         self._cache_key = "crypto_rates"
