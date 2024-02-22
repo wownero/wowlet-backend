@@ -10,7 +10,7 @@ from datetime import datetime
 from asyncio_multisubscriber_queue import MultisubscriberQueue
 from quart import Quart
 from quart_session import Session
-import aioredis
+from redis import asyncio as aioredis
 
 from wowlet_backend.utils import print_banner
 import settings
