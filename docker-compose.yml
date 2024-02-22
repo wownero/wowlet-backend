@@ -19,8 +19,8 @@ services:
     environment:
       - WOWLET_DEBUG=false
       - WOWLET_PORT=1337
-      - WOWLET_REDIS_ADDRESS=redis://redis
-      - WOWLET_TOR_SOCKS_PROXY=socks5://tor-node:9050
+      - WOWLET_REDIS_HOST=redis
+      - WOWLET_TOR_SOCKS_PROXY=tor-node:9050
       - WOWLET_COIN_NAME=monero
       - WOWLET_COIN_SYMBOL=xmr
       - WOWLET_COIN_MODE=mainnet
