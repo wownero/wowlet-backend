@@ -11,6 +11,8 @@ services:
     restart: always
   feather-ws:
     container_name: feather-ws
+    depends_on:
+      - redis
     build:
       context: .
       dockerfile: Dockerfile
