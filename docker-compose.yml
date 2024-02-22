@@ -4,7 +4,6 @@ services:
   redis:
     container_name: redis
     image: "redis:alpine"
-    command: redis-server
     environment:
       - REDIS_REPLICATION_MODE=master
   tor-node:
